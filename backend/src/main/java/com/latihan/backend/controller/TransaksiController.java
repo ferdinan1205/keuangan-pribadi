@@ -6,12 +6,10 @@ import com.latihan.backend.model.Transaksi;
 import com.latihan.backend.service.DompetService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.YearMonth;
-import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 @RestController
@@ -29,32 +27,18 @@ public class TransaksiController {
         return Map.of("saldo", dompetService.getSaldo());
     }
 
-    // POST /transaksi -> 201 Created, atau 400/422 jika gagal
+    // POST /transaksi -> 201 Created
     @PostMapping("/transaksi")
-    public ResponseEntity<?> tambahTransaksi(@Valid @RequestBody TransaksiRequest request) {
-        try {
-            Transaksi t = dompetService.catat(
-                    request.tipe(), request.jumlah(), request.kategori(), request.tanggal());
-            return ResponseEntity.status(HttpStatus.CREATED).body(TransaksiResponse.from(t));
-        } catch (IllegalArgumentException e) {
-            // Tipe salah atau data tidak valid
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        } catch (IllegalStateException e) {
-            // Saldo tidak cukup
-            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
-                    .body(Map.of("error", e.getMessage()));
-        }
+    @ResponseStatus(HttpStatus.CREATED)
+    public TransaksiResponse tambahTransaksi(@Valid @RequestBody TransaksiRequest request) {
+        Transaksi t = dompetService.catat(
+                request.tipe(), request.jumlah(), request.kategori(), request.tanggal());
+        return TransaksiResponse.from(t);
     }
 
-    // GET /ringkasan/2026-12 -> {"Makanan": 25000, ...}
+    // GET /ringkasan/2026-12 -> {"Makanan": 25000}
     @GetMapping("/ringkasan/{bulan}")
-    public ResponseEntity<?> ringkasan(@PathVariable String bulan) {
-        try {
-            YearMonth ym = YearMonth.parse(bulan);
-            return ResponseEntity.ok(dompetService.ringkasanPengeluaran(ym));
-        } catch (DateTimeParseException e) {
-            return ResponseEntity.badRequest()
-                    .body(Map.of("error", "Format bulan harus yyyy-MM, contoh 2026-12"));
-        }
+    public Map<String, BigDecimal> ringkasan(@PathVariable String bulan) {
+        return dompetService.ringkasanPengeluaran(YearMonth.parse(bulan));
     }
 }
