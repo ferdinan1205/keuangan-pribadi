@@ -7,12 +7,12 @@ const API = "http://localhost:8080";
 export default function Home() {
   const [saldo, setSaldo] = useState(null);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({
-    tipe: "MASUK",
-    jumlah: "",
-    kategori: "",
-    tanggal: new Date().toISOString().slice(0, 10),
-  });
+ const [form, setForm] = useState({
+  tipe: "MASUK",
+  jumlah: "",
+  kategori: "",
+  tanggal: new Date().toLocaleDateString("sv-SE"),
+});
 
   async function muatSaldo() {
     try {
