@@ -11,7 +11,9 @@ Aplikasi pencatat keuangan pribadi dengan backend Spring Boot (OOP) dan frontend
 ## Tautan
 
 - Repositori: https://github.com/ferdinan1205/keuangan-pribadi
-- Video tutorial: [LINK VIDEO]
+## Video Tutorial
+
+- Video penjelasan aplikasi (OOP, Docker, dan demo): [Tonton di Google Drive](https://drive.google.com/file/d/1vzV1k_BJ4-beS35okfikfpRxZLO6z1tR/view?usp=sharing)
 
 ## Teknologi
 
